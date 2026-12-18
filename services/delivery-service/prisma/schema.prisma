@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Rider {
+  id          String     @id
+  name        String
+  phone       String
+  latitude    Float
+  longitude   Float
+  isAvailable Boolean    @default(true)
+  deliveries  Delivery[]
+}
+
+enum DeliveryStatus {
+  ASSIGNED
+  PICKED_UP
+  DELIVERED
+}
+
+model Delivery {
+  id              String         @id @default(cuid())
+  orderId         String         @unique
+  riderId         String
+  rider           Rider          @relation(fields: [riderId], references: [id])
+  pickupAddress   String
+  deliveryAddress String
+  status          DeliveryStatus @default(ASSIGNED)
+  createdAt       DateTime       @default(now())
+  deliveredAt     DateTime?
+}
