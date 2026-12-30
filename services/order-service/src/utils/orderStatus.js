@@ -1,0 +1,76 @@
+const ORDER_STATUS = Object.freeze({
+    PENDING: "PENDING",
+    PAYMENT_COMPLETED: "PAYMENT_COMPLETED",
+    PAYMENT_FAILED: "PAYMENT_FAILED",
+    RESTAURANT_ACCEPTED: "RESTAURANT_ACCEPTED",
+    PREPARING: "PREPARING",
+    READY_FOR_PICKUP: "READY_FOR_PICKUP",
+    RIDER_ASSIGNED: "RIDER_ASSIGNED",
+    OUT_FOR_DELIVERY: "OUT_FOR_DELIVERY",
+    DELIVERED: "DELIVERED",
+    REFUND_PENDING: "REFUND_PENDING",
+    CANCELLED: "CANCELLED",
+    PAYMENT_PENDING: "PAYMENT_PENDING",
+});
+
+const allowedTransitions = {
+
+    PENDING: [
+        ORDER_STATUS.PAYMENT_PENDING,
+        ORDER_STATUS.CANCELLED
+    ],
+    
+    PAYMENT_PENDING: [
+        ORDER_STATUS.PAYMENT_COMPLETED,
+        ORDER_STATUS.PAYMENT_FAILED
+    ],
+
+    PAYMENT_COMPLETED: [
+        ORDER_STATUS.RESTAURANT_ACCEPTED,
+        ORDER_STATUS.REFUND_PENDING
+    ],
+
+    PAYMENT_FAILED: [
+        ORDER_STATUS.CANCELLED
+    ],
+
+    RESTAURANT_ACCEPTED: [
+        ORDER_STATUS.PREPARING
+    ],
+
+    PREPARING: [
+        ORDER_STATUS.READY_FOR_PICKUP
+    ],
+
+    READY_FOR_PICKUP: [
+        ORDER_STATUS.RIDER_ASSIGNED
+    ],
+
+    RIDER_ASSIGNED: [
+        ORDER_STATUS.OUT_FOR_DELIVERY
+    ],
+
+    OUT_FOR_DELIVERY: [
+        ORDER_STATUS.DELIVERED
+    ],
+
+    REFUND_PENDING: [
+        ORDER_STATUS.CANCELLED
+    ],
+
+    DELIVERED: [],
+
+    CANCELLED: []
+};
+
+function canTransition(currentStatus, newStatus) {
+
+    const allowed = allowedTransitions[currentStatus] || [];
+
+    return allowed.includes(newStatus);
+}
+
+module.exports = {
+    ORDER_STATUS,
+    canTransition
+};

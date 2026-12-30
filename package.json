@@ -1,0 +1,14 @@
+{
+  "name": "foodflow",
+  "private": true,
+  "scripts": {
+    "setup": "npm ci --prefix services/restaurant-service && npm ci --prefix services/order-service && npm ci --prefix services/payment-service && npm ci --prefix frontend",
+    "db:up": "docker compose up -d --no-recreate --wait postgres",
+    "db:down": "docker compose stop postgres",
+    "dev:restaurant": "npm start --prefix services/restaurant-service",
+    "dev:order": "npm start --prefix services/order-service",
+    "dev:payment": "npm start --prefix services/payment-service",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev": "npm run db:up && node dev.mjs"
+  }
+}
